@@ -1,15 +1,20 @@
 {
   "name": "bloom-agent-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open DeFAI orchestration scaffold for AI-native capital workflows.",
   "type": "module",
   "scripts": {
-    "demo": "tsx src/cli.ts",
-    "verify": "tsx src/verify.ts",
-    "typecheck": "tsc --noEmit"
+    "demo": "tsx src/cli.ts run \"Find the best yield path for 1,000 USDC.\" --pipeline yield --config examples/mock.config.json",
+    "doctor": "tsx src/cli.ts doctor --config examples/mock.config.json",
+    "pipelines": "tsx src/cli.ts pipelines",
+    "run": "tsx src/cli.ts run",
+    "studio": "tsx studio/server.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run demo && npm run doctor"
   },
+  "dependencies": {},
   "devDependencies": {
-    "@types/node": "^26.0.1",
+    "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }

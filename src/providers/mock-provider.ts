@@ -2,10 +2,14 @@ import type { AgentProvider } from "./types";
 
 export const mockProvider: AgentProvider = {
   name: "mock",
-  async complete(prompt: string) {
+  async complete(request) {
     return {
-      text: `Mock provider received: ${prompt}`,
-      mode: "mock"
+      text: `[mock:${request.role}] ${request.prompt}`,
+      mode: "mock",
+      tokens: {
+        prompt: request.prompt.length,
+        completion: 16
+      }
     };
   }
 };

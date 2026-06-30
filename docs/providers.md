@@ -1,11 +1,7 @@
 # Providers
 
-Bloom Agent Kit ships with a mock provider.
+Bloom Agent Kit ships with a mock provider and an OpenAI-compatible adapter shape.
 
-Provider-compatible adapters can be added later, but should preserve the same workflow boundary:
+Provider references use `provider/model-id`.
 
-```txt
-intent -> planner -> risk verifier -> execution simulator -> report
-```
-
-Do not commit provider API keys.
+Do not commit provider API keys. Use environment references such as `env:OPENAI_API_KEY` in examples.

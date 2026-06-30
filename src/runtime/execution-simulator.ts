@@ -1,23 +1,27 @@
-export function simulateExecution(intent: string): string[] {
-  if (intent === "yield_strategy") {
+import type { CandidateAction, PipelineId } from "./types";
+
+export function simulateExecution(pipeline: PipelineId, candidates: CandidateAction[]): string[] {
+  const selected = candidates[0];
+
+  if (pipeline === "yield") {
     return [
       "Simulate reading 1,000 USDC balance",
-      "Simulate comparing Morpho and Aave routes",
-      "Simulate selecting a conservative vault route",
-      "Simulate preparing transaction preview"
+      `Simulate selecting candidate: ${selected.title}`,
+      "Simulate preparing approval-free transaction preview",
+      "Simulate creating a user receipt"
     ];
   }
 
-  if (intent === "portfolio_rebalance") {
+  if (pipeline === "rebalance") {
     return [
       "Simulate reading wallet allocation",
+      `Simulate selecting candidate: ${selected.title}`,
       "Simulate reducing overweight exposure",
-      "Simulate moving into lower-risk allocation",
       "Simulate preparing rebalance receipt"
     ];
   }
 
-  if (intent === "tokenized_markets") {
+  if (pipeline === "tokenized-markets") {
     return [
       "Simulate reading tokenized-market watchlist",
       "Simulate filtering by liquidity and issuer risk",
@@ -27,8 +31,8 @@ export function simulateExecution(intent: string): string[] {
   }
 
   return [
-    "Simulate reading wallet state",
-    "Simulate selecting workflow",
+    "Simulate reading workflow state",
+    `Simulate selecting candidate: ${selected.title}`,
     "Simulate preparing action report"
   ];
 }

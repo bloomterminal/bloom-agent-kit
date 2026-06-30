@@ -1,21 +1,27 @@
-export function routeIntent(prompt: string): string {
+import type { PipelineId } from "./types";
+
+export function routeIntent(prompt: string, requestedPipeline?: string): { intent: string; pipeline: PipelineId } {
   const text = prompt.toLowerCase();
 
-  if (text.includes("yield") || text.includes("apy") || text.includes("usdc")) {
-    return "yield_strategy";
+  if (requestedPipeline && requestedPipeline !== "general") {
+    return { intent: requestedPipeline.replace("-", "_"), pipeline: requestedPipeline as PipelineId };
   }
 
-  if (text.includes("rebalance")) {
-    return "portfolio_rebalance";
+  if (text.includes("yield") || text.includes("apy") || text.includes("usdc") || text.includes("vault")) {
+    return { intent: "yield_strategy", pipeline: "yield" };
   }
 
-  if (text.includes("risk")) {
-    return "risk_check";
+  if (text.includes("rebalance") || text.includes("allocation")) {
+    return { intent: "portfolio_rebalance", pipeline: "rebalance" };
+  }
+
+  if (text.includes("risk") || text.includes("privacy") || text.includes("exploit")) {
+    return { intent: "risk_review", pipeline: "risk-review" };
   }
 
   if (text.includes("tokenized") || text.includes("rwa") || text.includes("treasury")) {
-    return "tokenized_markets";
+    return { intent: "tokenized_markets", pipeline: "tokenized-markets" };
   }
 
-  return "general_defai_research";
+  return { intent: "general_defai_research", pipeline: "general" };
 }

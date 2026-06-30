@@ -1,0 +1,11 @@
+{
+  "prompt": "Review this DeFAI allocation for privacy and execution risks.",
+  "mode": "mock",
+  "expected_flow": [
+    "intent-router",
+    "planner",
+    "risk-verifier",
+    "execution-simulator",
+    "finalizer"
+  ]
+}

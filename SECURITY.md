@@ -6,7 +6,7 @@ Do not use this repository to execute real funds.
 
 ## Public Scope
 
-This repository includes mock adapters, simulated execution, local examples, and documentation.
+This repository includes mock adapters, simulated execution, local examples, a local Studio, and documentation.
 
 ## Out of Scope
 

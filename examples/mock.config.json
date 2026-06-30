@@ -1,0 +1,15 @@
+{
+  "mode": "mock",
+  "providers": {
+    "mock": {
+      "type": "mock"
+    }
+  },
+  "models": {
+    "router": "mock/router",
+    "planner": "mock/planner",
+    "risk": "mock/risk",
+    "finalizer": "mock/finalizer"
+  },
+  "riskProfile": "conservative"
+}

@@ -1,11 +1,16 @@
 import type { AgentTraceStep } from "../runtime/types";
 
-export function recordTrace(intent: string): AgentTraceStep[] {
-  return [
-    { step: "Intent router", status: "done", detail: `Detected intent: ${intent}` },
-    { step: "Planner", status: "done", detail: "Created simulated strategy plan" },
-    { step: "Risk verifier", status: "done", detail: "Checked mock risk constraints" },
-    { step: "Execution simulator", status: "done", detail: "Prepared simulated execution path" },
-    { step: "Finalizer", status: "done", detail: "Generated user-facing report" }
-  ];
+export function traceStep(role: string, detail: string, durationMs = 1): AgentTraceStep {
+  const completedAt = new Date();
+  const startedAt = new Date(completedAt.getTime() - durationMs);
+
+  return {
+    step: role,
+    role,
+    status: "done",
+    detail,
+    startedAt: startedAt.toISOString(),
+    completedAt: completedAt.toISOString(),
+    durationMs
+  };
 }
