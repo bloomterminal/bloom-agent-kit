@@ -1,0 +1,11 @@
+{
+  "prompt": "Find the best yield path for 1,000 USDC.",
+  "mode": "mock",
+  "expected_flow": [
+    "intent-router",
+    "planner",
+    "risk-verifier",
+    "execution-simulator",
+    "finalizer"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Rebalance this mock wallet into a lower-risk allocation.",
+  "mode": "mock",
+  "expected_flow": [
+    "intent-router",
+    "planner",
+    "risk-verifier",
+    "execution-simulator",
+    "finalizer"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Create a tokenized markets watchlist with risk notes.",
+  "mode": "mock",
+  "expected_flow": [
+    "intent-router",
+    "planner",
+    "risk-verifier",
+    "execution-simulator",
+    "finalizer"
+  ]
+}
